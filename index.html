@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stampen vormleer Mnl</title>
+<meta name="claude:search" content="Oefenpagina om de paradigma's van de Middelnederlandse vormleer te stampen: lidwoord, sterke en zwakke verbuiging, voornaamwoorden, cliticvormen, werkwoordsrijtjes en ablautklassen. Je vult lege tabellen in en laat ze nakijken, of je flitst losse vormen op een kaart. Rustige stijl in zachte roze- en bruintinten, als een invuloefening uit een werkschrift.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study, calm
+   IDEA a fill-in worksheet (Dried flowers style)
+   PICTURE the empty paradigm table itself, large, ready to fill
+   COLOUR paper #fdf8f5, ink #6b4b48, rose accent #c98b86, sage #c3cfb6 for good, pink #d4b0b8 for wrong
+   TYPE Lora for titles and forms, Inter for labels and controls
+   LAYOUT title + mode switch on top, chips, then the table full width; phone: same order, table scrolls */
+:root{color-scheme:light dark;--bg:light-dark(#fdf8f5,#241c1b);--ink:light-dark(#6b4b48,#f1e3dc);--line:light-dark(#eedfd8,#43342f);--mut:light-dark(#9c7e76,#b9a097);--acc:light-dark(#c98b86,#d99d97);--ok:light-dark(#dfe7d6,#3c4a35);--bad:light-dark(#f2dde2,#5a3640);--card:light-dark(#fff,#2e2423)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1040px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,16px) 64px}
+h1{font:600 clamp(30px,5vw,44px)/1.05 Lora,Georgia,serif;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
+.sub{color:var(--mut);margin:0 0 22px}
+.modes{display:flex;gap:6px;margin-bottom:16px;border-bottom:1px solid var(--line)}
+.modes button{background:none;border:0;border-bottom:2px solid transparent;padding:10px 14px;font:600 16px Inter,sans-serif;color:var(--mut);cursor:pointer;min-height:44px}
+.modes button[aria-pressed=true]{color:var(--ink);border-color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.chips button{font:500 14px Inter,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:4px;padding:8px 12px;min-height:40px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--card);border:1px solid var(--line);border-radius:4px}
+th{font:600 13px Inter,sans-serif;color:var(--mut);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:4px 6px;border-bottom:1px solid var(--line)}
+tr.pl1 td,tr.pl1 th{border-top:2px solid var(--acc)}
+td input{width:100%;min-width:7.5em;font:500 16px Lora,Georgia,serif;color:var(--ink);background:transparent;border:1px solid transparent;border-radius:4px;padding:8px}
+td input:hover{border-color:var(--line)}
+td.ok input{background:var(--ok)}
+td.bad input{background:var(--bad)}
+td .ans{display:block;font:italic 14px Lora,serif;color:var(--mut);padding:0 8px 4px}
+td.na{color:var(--mut);text-align:center}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.btn{font:600 15px Inter,sans-serif;border-radius:4px;padding:10px 16px;min-height:44px;cursor:pointer;border:1px solid var(--acc);background:var(--acc);color:#fff}
+.btn.q{background:none;color:var(--ink);border-color:var(--line)}
+.score{margin-left:auto;font-weight:600;font-variant-numeric:tabular-nums}
+.note{color:var(--mut);font-size:14px;margin-top:10px}
+.flash{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:clamp(22px,5vw,48px);text-align:center;max-width:640px;margin:0 auto}
+.flash .where{font:500 14px Inter,sans-serif;color:var(--mut)}
+.flash .q{font:600 clamp(28px,6vw,42px)/1.15 Lora,serif;margin:8px 0 20px}
+.flash input{font:500 20px Lora,serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:12px;width:100%;max-width:380px;text-align:center}
+.flash .res{min-height:2em;margin-top:14px;font:500 17px Lora,serif}
+.flash .res.ok{color:#5d7a4f}
+.flash .res.bad{color:var(--acc)}
+.tally{display:flex;gap:18px;justify-content:center;margin-top:16px;color:var(--mut);font-size:14px}
+.miss{max-width:640px;margin:16px auto 0;font-size:14px;color:var(--mut)}
+.miss b{color:var(--ink);font-family:Lora,serif}
+.skel{margin-top:28px;border-top:1px solid var(--line);padding-top:16px;font-size:15px}
+.skel summary{cursor:pointer;font-weight:600}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Rijtjes stampen: vormleer Middelnederlands</h1>
+<p class="sub">College 6, alle paradigma's uit de dia's. Streepjes en hoofdletters maken niet uit.</p>
+<div class="modes"><button id="mT" aria-pressed="true">Tabel invullen</button><button id="mF" aria-pressed="false">Flitsen</button></div>
+<div class="chips" id="chips"></div>
+<section id="vT">
+<div class="scroll"><table id="tab"></table></div>
+<div class="bar"><button class="btn" id="chk">Nakijken</button><button class="btn q" id="show">Toon antwoorden</button><button class="btn q" id="clr">Leegmaken</button><span class="score" id="sc"></span></div>
+<p class="note" id="tnote"></p>
+</section>
+<section id="vF" hidden>
+<div class="flash"><div class="where" id="fw"></div><div class="q" id="fq"></div>
+<input id="fi" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Jouw antwoord">
+<div class="res" id="fr"></div>
+<div class="bar" style="justify-content:center"><button class="btn" id="fc">Controleer</button><button class="btn q" id="fn">Volgende</button></div>
+<div class="tally"><span id="tg">goed 0</span><span id="tf">fout 0</span><span id="tl"></span></div></div>
+<p class="miss" id="ml"></p>
+</section>
+<details class="skel"><summary>Ezelsbrug: het uitgangenskelet</summary>
+<p>DAT = <b>-n</b>, behalve vrouwelijk (<b>-r</b>). GEN = <b>-s</b>, behalve vrouwelijk en meervoud (<b>-r</b>). Mannelijk ACC = <b>-n</b>. Vrouwelijk: NOM = ACC en DAT = GEN. Onzijdig en meervoud: NOM = ACC. Geldt voor lidwoord, wie, dese/ghene en clein-.</p></details>
+</div>
+<script>
+{
+const C8=['SG NOM','SG ACC','SG DAT','SG GEN','PL NOM','PL ACC','PL DAT','PL GEN'],G=['m','v','o'],P6=['ic','du','hi','wi','ghi','si'];
+const D=[
+{n:'Lidwoord',c:G,r:C8,d:'die|die|dat;dien|die|dat;dien|dier|dien;dies|dier|dies~das;die|die|die;die|die|die;dien|dien|dien;dier|dier|dier'},
+{n:'Sterk: knecht',c:G,r:C8,d:'die knecht|die gift|dat broot;dien knecht|die gift|dat broot;dien knechte|dier gift(e)|dien brode;dies knechts|dier gift(e)|dies brodes;die knechte|die gifte|die brode;die knechte|die gifte|die brode;dien knechten|dien giften|dien broden;dier knechte|dier gifte|dier brode'},
+{n:'Zwak: hane',c:G,r:C8,d:'die hane|die wonde|dat beelde;dien hane|die wonde|dat beelde;dien hane|dier wonden|dien beelde;dies hanen|dier wonden|dies beelden;die hanen|die wonden|die beelden;die hanen|die wonden|die beelden;dien hanen|dien wonden|dien beelden;dier hanen|dier wonden|dier beelden'},
+{n:'Bijv. nw: clein',c:G,r:C8,d:'die cleine knecht|die cleine gift|dat cleine broot;dien cleinen knecht|die cleine gift|dat cleine broot;dien cleinen knechte|dier cleiner gift(e)~dier cleinere gift(e)|dien cleinen brode;dies cleins knechts|dier cleiner gift(e)~dier cleinere gift(e)|dies cleins brodes;die cleine knechte|die cleine gifte|die cleine brode;die cleine knechte|die cleine gifte|die cleine brode;dien cleinen knechten|dien cleinen giften|dien cleinen broden;dier cleiner knechte~dier cleinere knechte|dier cleiner gifte~dier cleinere gifte|dier cleiner brode~dier cleinere brode'},
+{n:'Vragend: wie',c:G,r:C8,d:'wie|wie|wat;wien|wie|wat;wien|wier|wien;wies|wier|wies;wie|wie|wie;wie|wie|wie;wien|wien|wien;wier|wier|wier'},
+{n:'Aanwijzend: dese',c:G,r:C8,d:'dese|dese|dit;desen|dese|dit;desen|derre|desen;des|derre|des;dese|dese|dese;dese|dese|dese;desen|desen|desen;derre|derre|derre'},
+{n:'Aanwijzend: ghene',c:G,r:C8,d:'ghene|ghene|gheent;ghenen|ghene|gheent;ghenen|gherre|ghenen;gheens|gherre|gheens;ghene|ghene|ghene;ghene|ghene|ghene;ghenen|ghenen|ghenen;gherre|gherre|gherre'},
+{n:'Persoonlijk vnw',c:['1e','2e','3e m','3e v','3e o'],r:C8,d:'ic|du|hi|si|het;mi|di|hem|haer|het;mi|di|hem|haer|hem;mijns|dijns|sijns|haer|–;wi|ghi|si|si|si;ons|u|hem|hem|hem;ons|u|hem|hem|hem;onser|uwer|haer|haer|haer'},
+{n:'Clitics',c:['2e','3e m','3e v','3e o'],r:C8,d:'-tu|-i|-se|-et;–|-en~-ene~-ne|-se~-si|-et;–|-en~-em|-ere~-re~-er|–;–|-s|-ere~-re~-er|–;-i|-se|-se|-se;–|-se|-se|-se;–|-en|-en|-en;–|-ere~-re~-er|-ere~-re~-er|-ere~-re~-er'},
+{n:'Bezittelijk vnw',c:['wordt'],r:['mijns','dijns','sijns','haer (3e v)','onser','uwer','haer (3e mv)'],d:'mijn;dijn;sijn;haer;onse;uwe;haere'},
+{n:'Werkwoorden',c:['leven pres.','leven verl.','geven verl.','sijn pres.','sijn verl.'],r:P6,d:'leve|levede|gaf|ben|was;leves|levedes|gaves~gaefs|best|waers;levet|levede|gaf|es~is|was;leven|leveden|gaven|sijn|waren;levet|levedet|gavet~gaeft|sijt|waert;leven|leveden|gaven|sijn|waren'},
+{n:'Ablaut',c:['klasse','verl. tijd','participium'],r:['gripen','bieden','binden','stelen','geven','varen','heten','slapen'],d:'1|greep|gegrepen;2|boot|geboden;3|bant|gebonden;4|stal|gestolen;5|gaf|gegeven;6|voer|gevaren;7|hiet|geheten;7|sliep|geslapen'},
+{n:'Hebben/denken',c:['verl. tijd'],r:['hebben','denken','brengen','dunken','soeken','copen'],d:'hadde;dachte;brachte;dochte;sochte;cochte'},
+{n:'Preterito-presentia',c:['betekenis'],r:['onnen','dorren','dorven','connen','mogen','sullen','weten','moeten','dogen'],d:'gunnen;durven;nodig hebben;kunnen;kunnen/mogen~kunnen mogen;moeten/zullen~moeten zullen;weten;moeten/mogen~moeten mogen;deugen'}
+];
+D.forEach(p=>p.g=p.d.split(';').map(r=>r.split('|')));
+const $=id=>document.getElementById(id);
+const norm=s=>s.toLowerCase().replace(/[-–]/g,'').replace(/\s*\/\s*/g,'/').replace(/\s+/g,' ').trim();
+const vars=v=>{const o=[];v.split('~').forEach(a=>{if(/\(.*\)/.test(a)){o.push(a.replace(/[()]/g,''),a.replace(/\(.*?\)/g,''))}else o.push(a)});return o.map(norm)};
+const right=(v,a)=>vars(v).includes(norm(a));
+const shown=v=>v.split('~')[0];
+const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const na=v=>v==='–';
+let mode='T',cur=0,sel=new Set([0]);
+function chips(){$('chips').innerHTML=D.map((p,i)=>`<button data-i="${i}" aria-pressed="${mode==='T'?i===cur:sel.has(i)}">${esc(p.n)}</button>`).join('')}
+function table(){const p=D[cur];
+$('tab').innerHTML=`<thead><tr><th></th>${p.c.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>`+p.g.map((r,ri)=>`<tr class="${p.r===C8&&ri===4?'pl1':''}"><th>${esc(p.r[ri])}</th>${r.map((v,ci)=>na(v)?'<td class="na">–</td>':`<td><input id="c${ri}_${ci}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${esc(p.r[ri]+' '+p.c[ci])}"></td>`).join('')}</tr>`).join('')+'</tbody>';
+$('sc').textContent='';$('tnote').textContent=p.r===C8?'Tip: vul eerst het skelet in (de -n, -r en -s), dan de rest.':'';}
+function check(reveal){const p=D[cur];let ok=0,n=0;
+p.g.forEach((r,ri)=>r.forEach((v,ci)=>{if(na(v))return;const inp=$(`c${ri}_${ci}`),td=inp.parentNode;n++;td.querySelector('.ans')?.remove();td.className='';
+const good=right(v,inp.value);if(good)ok++;
+if(inp.value.trim()||reveal){td.className=good?'ok':'bad';if(!good){const s=document.createElement('span');s.className='ans';s.textContent=shown(v);td.appendChild(s)}}}));
+$('sc').textContent=`${ok} / ${n} goed`;}
+$('tab').addEventListener('keydown',e=>{if(e.key!=='Enter'||e.target.tagName!=='INPUT')return;e.preventDefault();const all=[...$('tab').querySelectorAll('input')],i=all.indexOf(e.target);if(i<all.length-1)all[i+1].focus();else check(false)});
+$('chk').onclick=()=>check(false);$('show').onclick=()=>check(true);$('clr').onclick=table;
+let deck=[],item=null,g=0,f=0,done=false;const miss=new Map();
+function build(){deck=[];sel.forEach(i=>{const p=D[i];p.g.forEach((r,ri)=>r.forEach((v,ci)=>{if(!na(v))deck.push({p,ri,ci,v})}))});
+for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}next()}
+function next(){done=false;$('fr').textContent='';$('fr').className='res';$('fi').value='';
+item=deck.shift();if(!item){$('fw').textContent='';$('fq').textContent=sel.size?'Klaar! Alles goed.':'Kies hierboven een of meer rijtjes';$('tl').textContent='';return}
+const p=item.p,one=p.c.length===1&&p.r!==C8;
+$('fw').textContent=p.n+(one?'':' · '+p.c[item.ci]);$('fq').textContent=p.r[item.ri]+(one?' → '+p.c[0]:'');
+$('tl').textContent=`nog ${deck.length+1}`;$('fi').focus()}
+function fcheck(){if(!item)return;if(done){next();return}done=true;
+const good=right(item.v,$('fi').value);$('fr').className='res '+(good?'ok':'bad');
+if(good){g++;$('fr').textContent='Goed: '+shown(item.v)}else{f++;$('fr').textContent='Het is: '+shown(item.v);
+const k=item.p.n+', '+item.p.r[item.ri]+(item.p.c.length>1?' '+item.p.c[item.ci]:'');miss.set(k,shown(item.v));
+deck.splice(Math.min(3,deck.length),0,item)}
+$('tg').textContent='goed '+g;$('tf').textContent='fout '+f;
+$('ml').innerHTML=miss.size?'Lastig vandaag: '+[...miss].map(([k,v])=>`${esc(k)} = <b>${esc(v)}</b>`).join(' · '):''}
+$('fc').onclick=fcheck;$('fn').onclick=next;$('fi').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();fcheck()}});
+$('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;
+if(mode==='T'){cur=i;table()}else{sel.has(i)?sel.delete(i):sel.add(i);build()}chips()};
+function setMode(m){mode=m;$('mT').setAttribute('aria-pressed',m==='T');$('mF').setAttribute('aria-pressed',m==='F');$('vT').hidden=m!=='T';$('vF').hidden=m!=='F';chips();if(m==='F')build()}
+$('mT').onclick=()=>setMode('T');$('mF').onclick=()=>setMode('F');
+chips();table();
+}
+</script>
+</body>
+</html>
