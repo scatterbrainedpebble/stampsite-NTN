@@ -104,7 +104,7 @@ const D=[
 D.forEach(p=>p.g=p.d.split(';').map(r=>r.split('|')));
 const $=id=>document.getElementById(id);
 const norm=s=>s.toLowerCase().replace(/[-–]/g,'').replace(/\s*\/\s*/g,'/').replace(/\s+/g,' ').trim();
-const vars=v=>{const o=[];v.split('~').forEach(a=>{if(/\(.*\)/.test(a)){o.push(a.replace(/[()]/g,''),a.replace(/\(.*?\)/g,''))}else o.push(a)});return o.map(norm)};
+const vars=v=>{const o=[];v.split('~').forEach(a=>{if(/\(.*\)/.test(a)){o.push(a,a.replace(/[()]/g,''),a.replace(/\(.*?\)/g,''))}else o.push(a)});return o.map(norm)};
 const right=(v,a)=>vars(v).includes(norm(a));
 const shown=v=>v.split('~')[0];
 const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
