@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Stampen vormleer Mnl</title>
-<meta name="claude:search" content="Oefenpagina om de paradigma's van de Middelnederlandse vormleer te stampen: lidwoord, sterke en zwakke verbuiging, voornaamwoorden, cliticvormen, werkwoordsrijtjes en ablautklassen. Je vult lege tabellen in en laat ze nakijken, flitst losse vormen op een kaart, of zegt de rijtjes hardop op de maat van een tik op, terwijl er steeds meer vormen verdwijnen. Rustige stijl in zachte roze- en bruintinten, als een invuloefening uit een werkschrift.">
+<meta name="claude:search" content="Oefenpagina om de paradigma's van de Middelnederlandse vormleer te stampen: lidwoord, sterke en zwakke verbuiging, voornaamwoorden, cliticvormen, werkwoordsrijtjes en ablautklassen. Je vult lege tabellen in en laat ze nakijken, flitst losse vormen op een kaart, of typt een heel rijtje in de vaste opzegvolgorde, op eigen tempo of op de tel, terwijl er per ronde meer vormen verdwijnen. Rustige stijl in zachte roze- en bruintinten, als een invuloefening uit een werkschrift.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@500;600&display=swap" rel="stylesheet">
 <style>
@@ -77,7 +77,12 @@ td.na{color:var(--mut);text-align:center}
 #ktab td{padding:8px 10px;font:500 16px Lora,Georgia,serif;white-space:nowrap}
 #ktab td.k-hid{color:transparent;background:repeating-linear-gradient(90deg,var(--line) 0 14px,transparent 14px 20px) center/calc(100% - 20px) 2px no-repeat}
 #ktab td.k-cur{outline:2px solid var(--acc);outline-offset:-2px;background-color:var(--ok)}
-#ktab td.k-cur.k-hid{background:var(--bad)}
+#ktab td.k-cur.k-hid{background-color:var(--card)}
+#ktab td.k-ok{background:var(--ok)}
+#ktab td.k-bad{background:var(--bad)}
+#ktab td s{color:var(--mut);font-size:14px}
+.now input{display:block;margin:12px auto 0;font:500 22px Lora,Georgia,serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:12px;width:100%;max-width:420px;text-align:center}
+.now input:disabled{opacity:.5}
 .lvl{font-weight:600;color:var(--ink)}
 [hidden]{display:none!important}
 </style>
@@ -85,7 +90,7 @@ td.na{color:var(--mut);text-align:center}
 <body>
 <div class="wrap">
 <h1>Rijtjes stampen: vormleer Middelnederlands</h1>
-<p class="sub">College 6, alle paradigma's uit de dia's. Streepjes en hoofdletters maken niet uit.</p>
+<p class="sub">College 6, alle paradigma's uit de dia's. Streepjes en hoofdletters maken niet uit. Den, der en des tellen ook goed naast dien, dier en dies, en das naast dies (onzijdig).</p>
 <div class="modes"><button id="mT" aria-pressed="true">Tabel invullen</button><button id="mF" aria-pressed="false">Flitsen</button><button id="mK" aria-pressed="false">Opzeggen</button></div>
 <div class="chips" id="chips"></div>
 <section id="vT">
@@ -104,15 +109,18 @@ td.na{color:var(--mut);text-align:center}
 <section id="vK" hidden>
 <div class="kopt">
 <div class="grp">Volgorde <span class="seg"><button id="oK" aria-pressed="true">Per kolom</button><button id="oR" aria-pressed="false">Per rij</button></span></div>
-<div class="grp">Tempo <input type="range" id="bpm" min="40" max="140" step="5" value="72" aria-label="Tempo in tikken per minuut"> <span class="bpm" id="bpmv">72 per min</span></div>
-<div class="grp">Tellen per vorm <span class="seg"><button id="t1" aria-pressed="true">1</button><button id="t2" aria-pressed="false">2</button></span></div>
+<div class="grp">Tempo <span class="seg"><button id="pE" aria-pressed="true">Eigen tempo</button><button id="pT" aria-pressed="false">Op de tel</button></span></div>
+<div class="grp" id="tgrp" hidden><input type="range" id="bpm" min="20" max="120" step="5" value="40" aria-label="Tempo in tikken per minuut"> <span class="bpm" id="bpmv">40 per min</span> <span class="seg"><button id="t1" aria-pressed="false">1</button><button id="t2" aria-pressed="true">2</button><button id="t3" aria-pressed="false">3</button></span> tellen per vorm</div>
 <label><input type="checkbox" id="tik" checked> Tik hoorbaar</label>
-<label><input type="checkbox" id="opb" checked> Elke ronde moeilijker</label>
+<label><input type="checkbox" id="opb" checked> Moeilijker na een foutloze ronde</label>
 </div>
-<div class="now"><div class="lab" id="kl">Kies een rijtje en druk op Start</div><div class="frm" id="kf">&nbsp;</div><div class="dots" id="kd"><i></i><i></i><i></i><i></i></div></div>
+<div class="now"><div class="lab" id="kl">Kies een rijtje en druk op Start</div><div class="frm" id="kf">&nbsp;</div>
+<input id="ki" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Typ de vorm" disabled placeholder="typ hier, Enter = volgende">
+<div class="dots" id="kd"><i></i><i></i><i></i><i></i></div></div>
 <div class="scroll"><table id="ktab"></table></div>
 <div class="bar"><button class="btn" id="kgo">Start</button><span class="seg" id="klv" aria-label="Niveau"></span><span class="score" id="kr"></span></div>
-<p class="note">Zeg elke vorm hardop op de tel, zoals klassikaal opzeggen. Eerst zie je alles, daarna verdwijnt om de ronde meer. Een verborgen vorm verschijnt een tel later, dan hoor je meteen of je goed zat. Spatiebalk = start/stop.</p>
+<p class="miss" id="km" style="max-width:none;margin-left:0"></p>
+<p class="note">Typ het rijtje vorm voor vorm in de vaste volgorde, zoals je het klassikaal zou opzeggen. Enter = volgende vorm. Eerst zie je alles (overtypen), daarna verdwijnt de helft, de andere helft, en tot slot alles. Bij Op de tel schuift het rijtje vanzelf door: wat je dan getypt hebt, telt. Escape = stoppen.</p>
 </section>
 <details class="skel"><summary>Ezelsbrug: het uitgangenskelet</summary>
 <p>DAT = <b>-n</b>, behalve vrouwelijk (<b>-r</b>). GEN = <b>-s</b>, behalve vrouwelijk en meervoud (<b>-r</b>). Mannelijk ACC = <b>-n</b>. Vrouwelijk: NOM = ACC en DAT = GEN. Onzijdig en meervoud: NOM = ACC. Geldt voor lidwoord, wie, dese/ghene en clein-.</p></details>
@@ -137,6 +145,10 @@ const D=[
 {n:'Preterito-presentia',c:['betekenis'],r:['onnen','dorren','dorven','connen','mogen','sullen','weten','moeten','dogen'],d:'gunnen;durven;nodig hebben;kunnen;kunnen/mogen~kunnen mogen;moeten/zullen~moeten zullen;weten;moeten/mogen~moeten mogen;deugen'}
 ];
 D.forEach(p=>p.g=p.d.split(';').map(r=>r.split('|')));
+/* lidwoordvarianten: den/der/des naast dien/dier/dies (dia 11: des honechs, den coninc); onzijdig GEN ook das (dia 21) */
+[0,1,2,3].forEach(i=>{const p=D[i];p.g=p.g.map((r,ri)=>r.map((v,ci)=>{const vs=v.split('~'),add=[];
+vs.forEach(x=>{const m=x.match(/^(dien|dies|dier)(?= |$)/);if(m)add.push({dien:'den',dies:'des',dier:'der'}[m[1]]+x.slice(4));if(ri===3&&ci===2&&m&&m[1]==='dies')add.push('das'+x.slice(4))});
+return [...vs,...add.filter(x=>!vs.includes(x))].join('~')}))});
 const $=id=>document.getElementById(id);
 const norm=s=>s.toLowerCase().replace(/[-–]/g,'').replace(/\s*\/\s*/g,'/').replace(/\s+/g,' ').trim();
 const vars=v=>{const o=[];v.split('~').forEach(a=>{if(/\(.*\)/.test(a)){o.push(a,a.replace(/[()]/g,''),a.replace(/\(.*?\)/g,''))}else o.push(a)});return o.map(norm)};
@@ -173,53 +185,67 @@ $('tg').textContent='goed '+g;$('tf').textContent='fout '+f;
 $('ml').innerHTML=miss.size?'Lastig vandaag: '+[...miss].map(([k,v])=>`${esc(k)} = <b>${esc(v)}</b>`).join(' · '):''}
 $('fc').onclick=fcheck;$('fn').onclick=next;$('fi').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();fcheck()}});
 $('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;
-if(mode==='T'){cur=i;table()}else if(mode==='K'){cur=i;kstop();kprep()}else{sel.has(i)?sel.delete(i):sel.add(i);build()}chips()};
+if(mode==='T'){cur=i;table()}else if(mode==='K'){kstop();cur=i;kprep()}else{sel.has(i)?sel.delete(i):sel.add(i);build()}chips()};
 function setMode(m){mode=m;['T','F','K'].forEach(x=>{$('m'+x).setAttribute('aria-pressed',m===x);$('v'+x).hidden=m!==x});if(m!=='K')kstop();chips();if(m==='F')build();if(m==='K')kprep()}
 $('mT').onclick=()=>setMode('T');$('mK').onclick=()=>setMode('K');$('mF').onclick=()=>setMode('F');
 chips();table();
-/* Opzeggen: koor op de tel */
+/* Opzeggen: rijtje in vaste volgorde intypen */
 const LV=['alles zien','om en om','om en om (andere helft)','alles uit je hoofd'];
-let kord=null,kb=1,klvl=0,kseq=[],kq=[],ktimer=null,kon=false,kround=0,kbeat=0,actx=null,kprev=null;
+let kord=null,kb=2,klvl=0,kseq=[],ki=0,kon=false,kround=0,ktimer=null,actx=null,kbeat=0,kgood=0,kpace='E',kwait=false;
+const kmiss=new Map();
 const isGrid=p=>p.r===C8||p.r===P6;
 function kprep(){const p=D[cur];if(kord===null||kord.p!==cur)kord={p:cur,col:isGrid(p)};
 $('oK').setAttribute('aria-pressed',kord.col);$('oR').setAttribute('aria-pressed',!kord.col);
 kseq=[];if(kord.col){p.c.forEach((c,ci)=>p.g.forEach((r,ri)=>{if(!na(r[ci]))kseq.push({ri,ci,g:ri===0})}))}
 else p.g.forEach((r,ri)=>r.forEach((v,ci)=>{if(!na(v))kseq.push({ri,ci,g:ci===0})}));
-$('ktab').innerHTML=`<thead><tr><th></th>${p.c.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>`+p.g.map((r,ri)=>`<tr class="${p.r===C8&&ri===4?'pl1':''}"><th>${esc(p.r[ri])}</th>${r.map((v,ci)=>na(v)?'<td class="na">–</td>':`<td id="k${ri}_${ci}">${esc(shown(v))}</td>`).join('')}</tr>`).join('')+'</tbody>';
-kpaint();klvls()}
-const khide=(i)=>klvl===3||(klvl===1&&i%2===1)||(klvl===2&&i%2===0);
-function kpaint(){kseq.forEach((s,i)=>{const td=$(`k${s.ri}_${s.ci}`);td.className=khide(i)?'k-hid':''})}
-function klvls(){$('klv').innerHTML=LV.map((l,i)=>`<button data-l="${i}" aria-pressed="${i===klvl}" title="${l}">${i+1}</button>`).join('');$('kr').innerHTML=`niveau ${klvl+1}: <span class="lvl">${LV[klvl]}</span>`+(kround?` · ronde ${kround}`:'')}
-$('klv').onclick=e=>{const b=e.target.closest('button');if(!b)return;klvl=+b.dataset.l;kpaint();klvls()};
+$('ktab').innerHTML=`<thead><tr><th></th>${p.c.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>`+p.g.map((r,ri)=>`<tr class="${p.r===C8&&ri===4?'pl1':''}"><th>${esc(p.r[ri])}</th>${r.map((v,ci)=>na(v)?'<td class="na">–</td>':`<td id="k${ri}_${ci}"></td>`).join('')}</tr>`).join('')+'</tbody>';
+kmiss.clear();$('km').textContent='';kpaint();klvls()}
+const khide=i=>klvl===3||(klvl===1&&i%2===1)||(klvl===2&&i%2===0);
+const kcell=s=>$(`k${s.ri}_${s.ci}`);
+function kpaint(){const p=D[cur];kseq.forEach((s,i)=>{const td=kcell(s);td.className=khide(i)?'k-hid':'';td.textContent=shown(p.g[s.ri][s.ci])})}
+function klvls(){$('klv').innerHTML=LV.map((l,i)=>`<button data-l="${i}" aria-pressed="${i===klvl}" title="${l}">${i+1}</button>`).join('');
+$('kr').innerHTML=`niveau ${klvl+1}: <span class="lvl">${LV[klvl]}</span>`+(kround?` · ronde ${kround} · ${kgood} / ${kseq.length} goed`:'')}
+$('klv').onclick=e=>{const b=e.target.closest('button');if(!b)return;klvl=+b.dataset.l;if(kon)kstop();kpaint();klvls()};
 function tick(acc){if(!$('tik').checked)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();
-const o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime;o.frequency.value=acc?1320:880;o.type='sine';
+const o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime;o.frequency.value=acc?1320:880;
 g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(acc?.35:.2,t+.004);g.gain.exponentialRampToValueAtTime(.001,t+.07);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+.08)}catch(e){}}
 function dots(n,of){const d=$('kd');if(d.children.length!==of)d.innerHTML='<i></i>'.repeat(of);[...d.children].forEach((x,i)=>x.classList.toggle('on',i===n))}
-function kround0(first){kq=[];if(first)for(let i=0;i<4;i++)kq.push({c:i});
-kseq.forEach((s,i)=>{kq.push({f:i});for(let j=1;j<kb;j++)kq.push({h:i})});kq.push({rest:1},{rest:2})}
-function kreveal(){if(kprev!==null){const s=kseq[kprev];$(`k${s.ri}_${s.ci}`).classList.remove('k-hid','k-cur');kprev=null}}
-function kstep(){let e=kq.shift();
-if(!e){kround++;if($('opb').checked&&klvl<3)klvl++;kpaint();klvls();kround0(false);e=kq.shift()}
-const p=D[cur];
-if('c' in e){tick(e.c===0);dots(e.c,4);$('kl').textContent='aftellen';$('kf').textContent=e.c+1;$('kf').className='frm'}
-else if('f' in e){kreveal();const s=kseq[e.f],td=$(`k${s.ri}_${s.ci}`),h=khide(e.f);tick(s.g);td.classList.add('k-cur');kprev=e.f;
+function kshow(){const p=D[cur],s=kseq[ki],h=khide(ki);kcell(s).classList.add('k-cur');
 $('kl').textContent=p.r[s.ri]+(p.c.length>1||p.r===C8?' · '+p.c[s.ci]:'');$('kf').textContent=h?'?':shown(p.g[s.ri][s.ci]);$('kf').className='frm'+(h?' hid':'');
+$('ki').value='';$('ki').disabled=false;$('ki').focus();tick(s.g);
 const pos=kord.col?s.ri:s.ci,len=kord.col?p.r.length:p.c.length;dots(Math.min(pos,7),Math.min(len,8))}
-else if('h' in e){tick(false)}
-else{kreveal();tick(false);dots(-1,4);if(e.rest===1){$('kl').textContent='adem in';$('kf').textContent=' '}
-else{const nl=($('opb').checked&&klvl<3)?klvl+1:klvl;$('kl').textContent=`volgende ronde: ${LV[nl]}`;$('kf').textContent='…'}}
-}
-function kloop(){let t=performance.now();const go=()=>{if(!kon)return;kstep();t+=60000/+$('bpm').value;ktimer=setTimeout(go,Math.max(0,t-performance.now()))};go()}
-function kstart(){if(kon)return;kon=true;kround=1;kpaint();klvls();kround0(true);$('kgo').textContent='Stop';kloop()}
-function kstop(){kon=false;clearTimeout(ktimer);if(kprev!==null){kreveal()}if($('kgo')){$('kgo').textContent='Start'}if(kseq.length)kpaint();$('kl').textContent='Druk op Start (of spatiebalk)';$('kf').textContent='\u00a0';dots(-1,4);kround=0;if(kseq.length)klvls()}
+function ksubmit(){if(!kon||kwait)return;const p=D[cur],s=kseq[ki],v=p.g[s.ri][s.ci],td=kcell(s),a=$('ki').value,ok=right(v,a);
+td.classList.remove('k-hid','k-cur');td.classList.add(ok?'k-ok':'k-bad');
+td.innerHTML=ok?esc(shown(v)):`<s>${esc(a.trim()||'…')}</s> ${esc(shown(v))}`;
+if(ok)kgood++;else{kmiss.set(p.r[s.ri]+(p.c.length>1||p.r===C8?' '+p.c[s.ci]:''),shown(v))}
+$('km').innerHTML=kmiss.size?'Lastig: '+[...kmiss].map(([k,x])=>`${esc(k)} = <b>${esc(x)}</b>`).join(' · '):'';
+ki++;klvls();if(ki<kseq.length){if(kpace==='E')kshow()}else kend()}
+function kend(){const perfect=kgood===kseq.length;$('ki').disabled=true;$('ki').value='';dots(-1,4);
+$('kl').textContent=perfect?'Foutloos!':`${kgood} van ${kseq.length} goed`;
+const up=perfect&&$('opb').checked&&klvl<3;
+$('kf').className='frm';$('kf').textContent=up?'Volgende ronde: '+LV[klvl+1]:(perfect&&klvl===3?'Je kent het rijtje!':'Nog een ronde, zelfde niveau');
+$('kf').style.fontSize='clamp(20px,4vw,28px)';kwait=true;clearTimeout(ktimer);
+ktimer=setTimeout(()=>{$('kf').style.fontSize='';if(!kon)return;if(up)klvl++;kround0()},2200)}
+function kround0(){kwait=false;ki=0;kgood=0;kround++;kpaint();klvls();
+if(kpace==='E'){kshow();return}
+kbeat=-4;kloop()}
+function kloop(){let t=performance.now();clearTimeout(ktimer);const step=()=>{if(!kon||kwait)return;
+if(kbeat<0){tick(kbeat===-4);dots(kbeat+4,4);$('kl').textContent='aftellen';$('kf').className='frm';$('kf').textContent=kbeat+5;$('ki').disabled=true}
+else{const f=Math.floor(kbeat/kb),sub=kbeat%kb;
+if(sub===0){if(f>0&&ki===f-1)ksubmit();if(kwait)return;if(ki<kseq.length)kshow()}else tick(false)}
+kbeat++;t+=60000/+$('bpm').value;ktimer=setTimeout(step,Math.max(0,t-performance.now()))};step()}
+/* bij Op de tel: na de laatste vorm nog één tel wachten, dan nakijken */
+function kstart(){if(kon)return;kon=true;kround=0;kmiss.clear();$('km').textContent='';$('kgo').textContent='Stop';kround0()}
+function kstop(){kon=false;kwait=false;clearTimeout(ktimer);$('kf').style.fontSize='';$('ki').disabled=true;$('ki').value='';if($('kgo'))$('kgo').textContent='Start';
+if(kseq.length){kpaint();kround=0;klvls()}$('kl').textContent='Druk op Start';$('kf').className='frm';$('kf').textContent='\u00a0';dots(-1,4)}
+$('ki').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(kpace==='E')ksubmit();else $('ki').disabled=true}else if(e.key==='Escape')kstop()});
 $('kgo').onclick=()=>kon?kstop():kstart();
 $('oK').onclick=()=>{kstop();kord.col=true;kprep()};$('oR').onclick=()=>{kstop();kord.col=false;kprep()};
-$('t1').onclick=()=>{kb=1;$('t1').setAttribute('aria-pressed',true);$('t2').setAttribute('aria-pressed',false)};
-$('t2').onclick=()=>{kb=2;$('t2').setAttribute('aria-pressed',true);$('t1').setAttribute('aria-pressed',false)};
+const seg=(ids,on)=>ids.forEach(i=>$(i).setAttribute('aria-pressed',i===on));
+$('pE').onclick=()=>{kstop();kpace='E';seg(['pE','pT'],'pE');$('tgrp').hidden=true};
+$('pT').onclick=()=>{kstop();kpace='T';seg(['pE','pT'],'pT');$('tgrp').hidden=false};
+['t1','t2','t3'].forEach((id,i)=>$(id).onclick=()=>{kb=i+1;seg(['t1','t2','t3'],id)});
 $('bpm').oninput=()=>$('bpmv').textContent=$('bpm').value+' per min';
-const kspace=e=>mode==='K'&&e.code==='Space'&&!(e.target.tagName==='INPUT'&&!['range','checkbox'].includes(e.target.type));
-document.addEventListener('keydown',e=>{if(!kspace(e))return;e.preventDefault();if(!e.repeat)kon?kstop():kstart()});
-document.addEventListener('keyup',e=>{if(kspace(e))e.preventDefault()});
 }
 </script>
 </body>
