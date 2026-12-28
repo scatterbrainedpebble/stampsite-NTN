@@ -160,13 +160,13 @@ let mode='T',cur=0,sel=new Set([0]);
 function chips(){$('chips').innerHTML=D.map((p,i)=>`<button data-i="${i}" aria-pressed="${mode==='F'?sel.has(i):i===cur}">${esc(p.n)}</button>`).join('')}
 function table(){const p=D[cur];
 $('tab').innerHTML=`<thead><tr><th></th>${p.c.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>`+p.g.map((r,ri)=>`<tr class="${p.r===C8&&ri===4?'pl1':''}"><th>${esc(p.r[ri])}</th>${r.map((v,ci)=>na(v)?'<td class="na">–</td>':`<td><input id="c${ri}_${ci}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${esc(p.r[ri]+' '+p.c[ci])}"></td>`).join('')}</tr>`).join('')+'</tbody>';
-$('sc').textContent='';$('tnote').textContent=p.r===C8?'Tip: vul eerst het skelet in (de -n, -r en -s), dan de rest.':'';}
+$('sc').textContent='';$('tnote').textContent='Enter springt naar het vakje eronder (per kolom).'+(p.r===C8?' Tip: vul eerst het skelet in (de -n, -r en -s), dan de rest.':'');}
 function check(reveal){const p=D[cur];let ok=0,n=0;
 p.g.forEach((r,ri)=>r.forEach((v,ci)=>{if(na(v))return;const inp=$(`c${ri}_${ci}`),td=inp.parentNode;n++;td.querySelector('.ans')?.remove();td.className='';
 const good=right(v,inp.value);if(good)ok++;
 if(inp.value.trim()||reveal){td.className=good?'ok':'bad';if(!good){const s=document.createElement('span');s.className='ans';s.textContent=shown(v);td.appendChild(s)}}}));
 $('sc').textContent=`${ok} / ${n} goed`;}
-$('tab').addEventListener('keydown',e=>{if(e.key!=='Enter'||e.target.tagName!=='INPUT')return;e.preventDefault();const all=[...$('tab').querySelectorAll('input')],i=all.indexOf(e.target);if(i<all.length-1)all[i+1].focus();else check(false)});
+$('tab').addEventListener('keydown',e=>{if(e.key!=='Enter'||e.target.tagName!=='INPUT')return;e.preventDefault();const p=D[cur],all=[];p.c.forEach((c,ci)=>p.g.forEach((r,ri)=>{const x=$(`c${ri}_${ci}`);if(x)all.push(x)}));const i=all.indexOf(e.target);if(i<all.length-1)all[i+1].focus();else check(false)});
 $('chk').onclick=()=>check(false);$('show').onclick=()=>check(true);$('clr').onclick=table;
 let deck=[],item=null,g=0,f=0,done=false;const miss=new Map();
 function build(){deck=[];sel.forEach(i=>{const p=D[i];p.g.forEach((r,ri)=>r.forEach((v,ci)=>{if(!na(v))deck.push({p,ri,ci,v})}))});
@@ -194,7 +194,7 @@ const LV=['alles zien','om en om','om en om (andere helft)','alles uit je hoofd'
 let kord=null,kb=2,klvl=0,kseq=[],ki=0,kon=false,kround=0,ktimer=null,actx=null,kbeat=0,kgood=0,kpace='E',kwait=false;
 const kmiss=new Map();
 const isGrid=p=>p.r===C8||p.r===P6;
-function kprep(){const p=D[cur];if(kord===null||kord.p!==cur)kord={p:cur,col:isGrid(p)};
+function kprep(){const p=D[cur];if(kord===null)kord={col:true};
 $('oK').setAttribute('aria-pressed',kord.col);$('oR').setAttribute('aria-pressed',!kord.col);
 kseq=[];if(kord.col){p.c.forEach((c,ci)=>p.g.forEach((r,ri)=>{if(!na(r[ci]))kseq.push({ri,ci,g:ri===0})}))}
 else p.g.forEach((r,ri)=>r.forEach((v,ci)=>{if(!na(v))kseq.push({ri,ci,g:ci===0})}));
